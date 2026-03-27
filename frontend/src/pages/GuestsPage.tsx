@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, Phone, Mail, Star, ShieldBan, Loader2, Users, UserPlus, Cake, ExternalLink, Download, FileSpreadsheet, FileText, Copy, Upload } from 'lucide-react'
+import { Search, ShieldBan, Loader2, Users, UserPlus, Cake, Download, FileSpreadsheet, FileText, Copy, Upload } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
-import { useGuests, useCreateGuest, useGuestReservations, useDeleteGuest } from '@/hooks/useGuests.ts'
+import { useGuests, useCreateGuest } from '@/hooks/useGuests.ts'
 import { Modal } from '@/components/ui/Modal.tsx'
 import { PhoneInput } from '@/components/ui/PhoneInput.tsx'
 import { SortableColumnHeader, applySorting, handleSortToggle } from '@/components/ui/SortableColumnHeader.tsx'
@@ -13,7 +13,6 @@ import { exportToExcel, exportToCSV, copyToClipboard } from '@/utils/exportHelpe
 import { extractError } from '@/lib/extractError.ts'
 import { cn } from '@/lib/utils.ts'
 import api from '@/lib/api.ts'
-import type { Guest } from '@/types/models.ts'
 import { BlacklistView } from './BlacklistView.tsx'
 import { BirthdaysView } from './BirthdaysView.tsx'
 import toast from 'react-hot-toast'
@@ -25,18 +24,6 @@ function useGuestTagDefs() {
     queryKey: ['tags', 'Guest'],
     queryFn: async () => { const { data } = await api.get('/tags', { params: { scope: 'Guest' } }); return data },
   })
-}
-
-const vipColors: Record<string, string> = {
-  None: 'bg-gray-100 text-gray-500',
-  Regular: 'bg-blue-100 text-blue-600',
-  Silver: 'bg-slate-100 text-slate-600',
-  Gold: 'bg-amber-100 text-amber-700',
-  Platinum: 'bg-violet-100 text-violet-700',
-  VIP: 'bg-emerald-100 text-emerald-700',
-  VVIP: 'bg-purple-100 text-purple-700',
-  Celebrity: 'bg-pink-100 text-pink-700',
-  Critic: 'bg-red-100 text-red-700',
 }
 
 export function GuestsPage() {

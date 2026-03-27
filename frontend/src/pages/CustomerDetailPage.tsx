@@ -1,36 +1,18 @@
 import { useState } from 'react'
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
-import {
-  ArrowLeft, Loader2, Star, Phone, Mail, Calendar, MapPin, ShieldBan, Ban,
-  StickyNote, Plus, Trash2, Pencil, Activity, MessageSquare
-} from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
+import { ArrowLeft, Loader2, Pencil, Activity, MessageSquare, ShieldBan, Star } from 'lucide-react'
 import api from '@/lib/api.ts'
 import { cn } from '@/lib/utils.ts'
-import { toast } from '@/stores/toastStore.ts'
 import type { Guest, GuestNote } from '@/types/models.ts'
 import {
-  useGuestNotes, useAddGuestNote, useDeleteGuestNote, useToggleBlacklist, useUpdateGuest, useDeleteGuest,
-  useGuestReservations, useGuestReviews, useAddGuestReview, useDeleteGuestReview, useGuestActivity,
+  useGuestNotes, useAddGuestNote, useUpdateGuest, useDeleteGuest,
+  useGuestReservations, useGuestReviews, useGuestActivity,
 } from '@/hooks/useGuests.ts'
 
 import maleAvatar from '@/assets/avatars/male.svg'
 import femaleAvatar from '@/assets/avatars/female.svg'
 import unspecifiedAvatar from '@/assets/avatars/unspecified.svg'
-import { Modal } from '@/components/ui/Modal.tsx'
-import { PhoneInput } from '@/components/ui/PhoneInput.tsx'
-
-const vipColors: Record<string, string> = {
-  None: 'bg-gray-100 text-gray-500',
-  Regular: 'bg-blue-100 text-blue-600',
-  Silver: 'bg-slate-100 text-slate-700',
-  Gold: 'bg-amber-100 text-amber-700',
-  Platinum: 'bg-violet-100 text-violet-700',
-  VIP: 'bg-emerald-100 text-emerald-700',
-  VVIP: 'bg-purple-100 text-purple-700',
-  Celebrity: 'bg-pink-100 text-pink-700',
-  Critic: 'bg-red-100 text-red-700',
-}
 
 const resStatusColors: Record<string, string> = {
   Confirmed: 'bg-blue-100 text-blue-700',
