@@ -6,6 +6,7 @@ backend/**/*.user
 backend/**/*.suo
 backend/**/appsettings.Development.json
 backend/**/appsettings.Local.json
+backend/**/appsettings.Production.json
 
 # ===== Node / React =====
 frontend/node_modules/

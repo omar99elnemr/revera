@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IIS web.config for Reserva Frontend (reserva.parkfood.com)
+  
+  INSTRUCTIONS:
+  1. Build frontend: npm run build
+  2. Copy dist/* to C:\inetpub\reserva\web\
+  3. Copy this file to C:\inetpub\reserva\web\web.config
+  4. Ensure URL Rewrite module is installed in IIS
+  5. Ensure Application Request Routing (ARR) is installed and proxy is enabled
+-->
+<configuration>
+  <system.webServer>
+    <rewrite>
+      <rules>
+        <!-- Force HTTPS -->
+        <rule name="HTTP to HTTPS" stopProcessing="true">
+          <match url="(.*)" />
+          <conditions>
+            <add input="{HTTPS}" pattern="off" ignoreCase="true" />
+          </conditions>
+          <action type="Redirect" url="https://{HTTP_HOST}/{R:1}" redirectType="Permanent" />
+        </rule>
+        
+        <!-- Proxy API requests to backend (localhost:5000) -->
+        <rule name="API Proxy" stopProcessing="true">
+          <match url="^api/(.*)" />
+          <action type="Rewrite" url="http://localhost:5000/api/{R:1}" />
+        </rule>
+        
+        <!-- Proxy SignalR/WebSocket requests -->
+        <rule name="SignalR Proxy" stopProcessing="true">
+          <match url="^hubs/(.*)" />
+          <action type="Rewrite" url="http://localhost:5000/hubs/{R:1}" />
+          <serverVariables>
+            <set name="HTTP_CONNECTION" value="Upgrade" />
+          </serverVariables>
+        </rule>
+        
+        <!-- SPA fallback: serve index.html for client-side routes -->
+        <rule name="SPA Routes" stopProcessing="true">
+          <match url=".*" />
+          <conditions logicalGrouping="MatchAll">
+            <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+            <add input="{REQUEST_URI}" pattern="^/api" negate="true" />
+            <add input="{REQUEST_URI}" pattern="^/hubs" negate="true" />
+          </conditions>
+          <action type="Rewrite" url="/index.html" />
+        </rule>
+      </rules>
+    </rewrite>
+    
+    <!-- Enable WebSockets for SignalR -->
+    <webSocket enabled="true" />
+    
+    <!-- Cache static assets (Vite uses content hashes) -->
+    <staticContent>
+      <clientCache cacheControlMode="UseMaxAge" cacheControlMaxAge="365.00:00:00" />
+      <remove fileExtension=".woff2" />
+      <mimeMap fileExtension=".woff2" mimeType="font/woff2" />
+      <remove fileExtension=".woff" />
+      <mimeMap fileExtension=".woff" mimeType="font/woff" />
+      <remove fileExtension=".json" />
+      <mimeMap fileExtension=".json" mimeType="application/json" />
+    </staticContent>
+    
+    <!-- Compression -->
+    <urlCompression doStaticCompression="true" doDynamicCompression="true" />
+    
+    <!-- Security Headers -->
+    <httpProtocol>
+      <customHeaders>
+        <add name="X-Content-Type-Options" value="nosniff" />
+        <add name="X-Frame-Options" value="SAMEORIGIN" />
+        <add name="X-XSS-Protection" value="1; mode=block" />
+        <add name="Referrer-Policy" value="strict-origin-when-cross-origin" />
+        <remove name="X-Powered-By" />
+      </customHeaders>
+    </httpProtocol>
+    
+    <!-- Remove server header -->
+    <security>
+      <requestFiltering removeServerHeader="true" />
+    </security>
+  </system.webServer>
+</configuration>
