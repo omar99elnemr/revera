@@ -1,0 +1,39 @@
+# ===== .NET =====
+backend/**/bin/
+backend/**/obj/
+backend/**/.vs/
+backend/**/*.user
+backend/**/*.suo
+backend/**/appsettings.Development.json
+backend/**/appsettings.Local.json
+
+# ===== Node / React =====
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/*.local
+
+# ===== IDE =====
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ===== Environment =====
+.env
+.env.*
+!.env.example
+
+# ===== Build artifacts =====
+installer/Output/
+
+# ===== Logs =====
+*.log
+logs/

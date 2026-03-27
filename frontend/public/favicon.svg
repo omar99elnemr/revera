@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1C1917"/>
+      <stop offset="100%" style="stop-color:#292524"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FB923C"/>
+      <stop offset="100%" style="stop-color:#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Stylized "R" with fork tines integrated into the leg -->
+  <g transform="translate(256,256)">
+    <!-- Main R body -->
+    <path d="M-80,-150 L-80,150 L-40,150 L-40,20 L0,20 L60,150 L108,150 L40,10 
+             C80,-5 100,-40 100,-70 C100,-120 65,-150 10,-150 Z 
+             M-40,-115 L5,-115 C40,-115 58,-95 58,-70 C58,-45 40,-20 5,-20 L-40,-20 Z" 
+          fill="url(#accent)"/>
+    <!-- Fork tines extending from R leg (3 subtle prongs) -->
+    <line x1="60" y1="150" x2="50" y2="115" stroke="url(#accent)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="75" y1="150" x2="70" y2="115" stroke="url(#accent)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="90" y1="150" x2="90" y2="115" stroke="url(#accent)" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Subtle ring accent -->
+  <circle cx="256" cy="256" r="220" fill="none" stroke="#F97316" stroke-width="3" opacity="0.15"/>
+</svg>

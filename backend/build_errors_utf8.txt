@@ -1,0 +1,16 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Reserva.Domain -> D:\Reserva\backend\Reserva.Domain\bin\Debug\net9.0\Reserva.Domain.dll
+  Reserva.Application -> D:\Reserva\backend\Reserva.Application\bin\Debug\net9.0\Reserva.Application.dll
+  Reserva.Infrastructure -> D:\Reserva\backend\Reserva.Infrastructure\bin\Debug\net9.0\Reserva.Infrastructure.dll
+D:\Reserva\backend\Reserva.API\Controllers\ReportsController.cs(712,88): error CS1503: Argument 1: cannot convert from 'System.Guid?' to 'System.Guid' [D:\Reserva\backend\Reserva.API\Reserva.API.csproj]
+D:\Reserva\backend\Reserva.API\Controllers\ReportsController.cs(703,93): warning CS8629: Nullable value type may be null. [D:\Reserva\backend\Reserva.API\Reserva.API.csproj]
+
+Build FAILED.
+
+D:\Reserva\backend\Reserva.API\Controllers\ReportsController.cs(703,93): warning CS8629: Nullable value type may be null. [D:\Reserva\backend\Reserva.API\Reserva.API.csproj]
+D:\Reserva\backend\Reserva.API\Controllers\ReportsController.cs(712,88): error CS1503: Argument 1: cannot convert from 'System.Guid?' to 'System.Guid' [D:\Reserva\backend\Reserva.API\Reserva.API.csproj]
+    1 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.96

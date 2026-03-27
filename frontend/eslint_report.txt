@@ -1,0 +1,269 @@
+
+D:\Reserva\frontend\src\components\CommandPalette.tsx
+  17:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\Reserva\frontend\src\components\CommandPalette.tsx:17:7
+  15 |   useEffect(() => {
+  16 |     if (open) {
+> 17 |       setSearch('')
+     |       ^^^^^^^^^ Avoid calling setState() directly within an effect
+  18 |       setTimeout(() => inputRef.current?.focus(), 50)
+  19 |     }
+  20 |   }, [open])  react-hooks/set-state-in-effect
+
+D:\Reserva\frontend\src\hooks\useSignalR.ts
+  27:42  error  '_data' is defined but never used  @typescript-eslint/no-unused-vars
+  33:42  error  '_data' is defined but never used  @typescript-eslint/no-unused-vars
+  38:48  error  '_data' is defined but never used  @typescript-eslint/no-unused-vars
+  44:42  error  '_data' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Reserva\frontend\src\lib\extractError.ts
+  12:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Reserva\frontend\src\lib\validation.ts
+  58:66  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\Reserva\frontend\src\pages\BirthdaysView.tsx
+  12:9  warning  The 'today' object construction makes the dependencies of useMemo Hook (at line 54) change on every render. To fix this, wrap the initialization of 'today' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+D:\Reserva\frontend\src\pages\CustomerDetailPage.tsx
+    3:20  error  'useQueryClient' is defined but never used           @typescript-eslint/no-unused-vars
+    5:29  error  'Phone' is defined but never used                    @typescript-eslint/no-unused-vars
+    5:36  error  'Mail' is defined but never used                     @typescript-eslint/no-unused-vars
+    5:42  error  'Calendar' is defined but never used                 @typescript-eslint/no-unused-vars
+    5:52  error  'MapPin' is defined but never used                   @typescript-eslint/no-unused-vars
+    5:71  error  'Ban' is defined but never used                      @typescript-eslint/no-unused-vars
+    6:3   error  'StickyNote' is defined but never used               @typescript-eslint/no-unused-vars
+    6:15  error  'Plus' is defined but never used                     @typescript-eslint/no-unused-vars
+    6:21  error  'Trash2' is defined but never used                   @typescript-eslint/no-unused-vars
+   10:10  error  'toast' is defined but never used                    @typescript-eslint/no-unused-vars
+   13:35  error  'useDeleteGuestNote' is defined but never used       @typescript-eslint/no-unused-vars
+   13:55  error  'useToggleBlacklist' is defined but never used       @typescript-eslint/no-unused-vars
+   14:42  error  'useAddGuestReview' is defined but never used        @typescript-eslint/no-unused-vars
+   14:61  error  'useDeleteGuestReview' is defined but never used     @typescript-eslint/no-unused-vars
+   23:7   error  'vipColors' is assigned a value but never used       @typescript-eslint/no-unused-vars
+   76:10  error  'showManageTags' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  340:29  error  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+  509:85  error  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx
+  332:5    error  Error: Cannot reassign variable after render completes
+
+Reassigning `cumulative` after render has completed can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:332:5
+  330 |     const pct = total > 0 ? (seg.count / total) * 100 : 0
+  331 |     const start = cumulative
+> 332 |     cumulative += pct
+      |     ^^^^^^^^^^ Cannot reassign `cumulative` after render completes
+  333 |     return { ...seg, pct: Math.round(pct), start }
+  334 |   })
+  335 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/immutability
+  419:140  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:419:140
+  417 |             <thead>
+  418 |               <tr className="border-b border-gray-100">
+> 419 |                 <th className="text-left py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('time')}>Time <SortIcon col="time" /></th>
+      |                                                                                                                                            ^^^^^^^^ This component is created during render
+  420 |                 <th className="text-left py-2 font-semibold text-gray-400">Code</th>
+  421 |                 <th className="text-left py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('guest')}>Guest <SortIcon col="guest" /></th>
+  422 |                 <th className="text-left py-2 font-semibold text-gray-400">Phone</th>
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:396:20
+  394 |   })
+  395 |
+> 396 |   const SortIcon = ({ col }: { col: typeof sortBy }) =>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 397 |     sortBy === col
+      | ^^^^^^^^^^^^^^^^^^
+> 398 |       ? (sortDir === 'asc' ? <ChevronUp size={10} className="inline ml-0.5" /> : <ChevronDown size={10} className="inline ml-0.5" />)
+      | ^^^^^^^^^^^^^^^^^^
+> 399 |       : null
+      | ^^^^^^^^^^^^^ The component is created during render here
+  400 |
+  401 |   const statusBadge = (s: string) => {
+  402 |     const c = statusColorMap[s] ?? '#6b7280'                                                                                                                                                                                                                                                                                      react-hooks/static-components
+  421:142  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:421:142
+  419 |                 <th className="text-left py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('time')}>Time <SortIcon col="time" /></th>
+  420 |                 <th className="text-left py-2 font-semibold text-gray-400">Code</th>
+> 421 |                 <th className="text-left py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('guest')}>Guest <SortIcon col="guest" /></th>
+      |                                                                                                                                              ^^^^^^^^ This component is created during render
+  422 |                 <th className="text-left py-2 font-semibold text-gray-400">Phone</th>
+  423 |                 <th className="text-center py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('covers')}>Covers <SortIcon col="covers" /></th>
+  424 |                 <th className="text-center py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('status')}>Status <SortIcon col="status" /></th>
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:396:20
+  394 |   })
+  395 |
+> 396 |   const SortIcon = ({ col }: { col: typeof sortBy }) =>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 397 |     sortBy === col
+      | ^^^^^^^^^^^^^^^^^^
+> 398 |       ? (sortDir === 'asc' ? <ChevronUp size={10} className="inline ml-0.5" /> : <ChevronDown size={10} className="inline ml-0.5" />)
+      | ^^^^^^^^^^^^^^^^^^
+> 399 |       : null
+      | ^^^^^^^^^^^^^ The component is created during render here
+  400 |
+  401 |   const statusBadge = (s: string) => {
+  402 |     const c = statusColorMap[s] ?? '#6b7280'  react-hooks/static-components
+  423:146  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:423:146
+  421 |                 <th className="text-left py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('guest')}>Guest <SortIcon col="guest" /></th>
+  422 |                 <th className="text-left py-2 font-semibold text-gray-400">Phone</th>
+> 423 |                 <th className="text-center py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('covers')}>Covers <SortIcon col="covers" /></th>
+      |                                                                                                                                                  ^^^^^^^^ This component is created during render
+  424 |                 <th className="text-center py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('status')}>Status <SortIcon col="status" /></th>
+  425 |                 <th className="text-left py-2 font-semibold text-gray-400">Table</th>
+  426 |                 <th className="text-left py-2 font-semibold text-gray-400">Source</th>
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:396:20
+  394 |   })
+  395 |
+> 396 |   const SortIcon = ({ col }: { col: typeof sortBy }) =>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 397 |     sortBy === col
+      | ^^^^^^^^^^^^^^^^^^
+> 398 |       ? (sortDir === 'asc' ? <ChevronUp size={10} className="inline ml-0.5" /> : <ChevronDown size={10} className="inline ml-0.5" />)
+      | ^^^^^^^^^^^^^^^^^^
+> 399 |       : null
+      | ^^^^^^^^^^^^^ The component is created during render here
+  400 |
+  401 |   const statusBadge = (s: string) => {
+  402 |     const c = statusColorMap[s] ?? '#6b7280'                                                                             react-hooks/static-components
+  424:146  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:424:146
+  422 |                 <th className="text-left py-2 font-semibold text-gray-400">Phone</th>
+  423 |                 <th className="text-center py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('covers')}>Covers <SortIcon col="covers" /></th>
+> 424 |                 <th className="text-center py-2 font-semibold text-gray-400 cursor-pointer select-none" onClick={() => toggle('status')}>Status <SortIcon col="status" /></th>
+      |                                                                                                                                                  ^^^^^^^^ This component is created during render
+  425 |                 <th className="text-left py-2 font-semibold text-gray-400">Table</th>
+  426 |                 <th className="text-left py-2 font-semibold text-gray-400">Source</th>
+  427 |               </tr>
+
+D:\Reserva\frontend\src\pages\DashboardPage.tsx:396:20
+  394 |   })
+  395 |
+> 396 |   const SortIcon = ({ col }: { col: typeof sortBy }) =>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 397 |     sortBy === col
+      | ^^^^^^^^^^^^^^^^^^
+> 398 |       ? (sortDir === 'asc' ? <ChevronUp size={10} className="inline ml-0.5" /> : <ChevronDown size={10} className="inline ml-0.5" />)
+      | ^^^^^^^^^^^^^^^^^^
+> 399 |       : null
+      | ^^^^^^^^^^^^^ The component is created during render here
+  400 |
+  401 |   const statusBadge = (s: string) => {
+  402 |     const c = statusColorMap[s] ?? '#6b7280'                                                                                                                                                                                                                                   react-hooks/static-components
+
+D:\Reserva\frontend\src\pages\FloorPlanPageV2.tsx
+  527:12   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Reserva\frontend\src\pages\FloorPlanPageV2.tsx:527:12
+  525 |             </>
+  526 |           )}
+> 527 |           {undoStack.current.length > 0 && (
+      |            ^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  528 |             <button onClick={popUndo} className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-500 hover:bg-gray-100 transition" title="Undo (Ctrl+Z)">
+  529 |               <Undo2 size={13} /> Undo
+  530 |             </button>  react-hooks/refs
+  912:105  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+  912:117  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+
+D:\Reserva\frontend\src\pages\GateCheckerPage.tsx
+  108:14  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Reserva\frontend\src\pages\GuestsPage.tsx
+   3:45   error  'Phone' is defined but never used                 @typescript-eslint/no-unused-vars
+   3:52   error  'Mail' is defined but never used                  @typescript-eslint/no-unused-vars
+   3:58   error  'Star' is defined but never used                  @typescript-eslint/no-unused-vars
+   3:107  error  'ExternalLink' is defined but never used          @typescript-eslint/no-unused-vars
+   5:37   error  'useGuestReservations' is defined but never used  @typescript-eslint/no-unused-vars
+   5:59   error  'useDeleteGuest' is defined but never used        @typescript-eslint/no-unused-vars
+  11:15   error  'Guest' is defined but never used                 @typescript-eslint/no-unused-vars
+  24:7    error  'vipColors' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+D:\Reserva\frontend\src\pages\ProfilePage.tsx
+  75:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\Reserva\frontend\src\pages\ProfilePage.tsx:75:7
+  73 |   useEffect(() => {
+  74 |     if (profile) {
+> 75 |       setName(profile.name)
+     |       ^^^^^^^ Avoid calling setState() directly within an effect
+  76 |       setEmail(profile.email)
+  77 |     }
+  78 |   }, [profile])  react-hooks/set-state-in-effect
+
+D:\Reserva\frontend\src\pages\ReservationsPage.tsx
+  909:36  error  '_date' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  952:11  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\Reserva\frontend\src\pages\ReservationsPage.tsx:952:11
+  950 |         const floorIdx = floors.findIndex(f => f.id === table.floorId)
+  951 |         if (floorIdx !== -1 && floorIdx !== activeFloorIdx) {
+> 952 |           setActiveFloorIdx(floorIdx)
+      |           ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  953 |         }
+  954 |       }
+  955 |     }  react-hooks/set-state-in-effect
+
+D:\Reserva\frontend\src\pages\SettingsPage.tsx
+   471:32  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+   498:19  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+   801:17  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+   945:17  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  1090:17  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  1220:3   error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Reserva\frontend\src\pages\SettingsPage.tsx:1220:3
+  1218 |   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  1219 |   const latestSave = useRef(onSave)
+> 1220 |   latestSave.current = onSave
+       |   ^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  1221 |
+  1222 |   useEffect(() => { setLocal(value) }, [value])
+  1223 |  react-hooks/refs
+  1285:17  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  1296:17  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+
+D:\Reserva\frontend\src\router.tsx
+  26:10  error  Fast refresh only works when a file only exports components. Move your component(s) to a separate file  react-refresh/only-export-components
+  34:10  error  Fast refresh only works when a file only exports components. Move your component(s) to a separate file  react-refresh/only-export-components
+
+✖ 56 problems (55 errors, 1 warning)
+

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Quest — Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0d1220;
+    --panel: #111827;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #00ff9f;
+    --accent3: #ff6b35;
+    --text: #c9d8e8;
+    --muted: #4a6080;
+    --success: #00ff9f;
+    --code-bg: #070b14;
+    --glow: 0 0 20px rgba(0,212,255,0.3);
+    --glow2: 0 0 20px rgba(0,255,159,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 60px 0 50px;
+    position: relative;
+  }
+
+  .header-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--accent), var(--border), transparent);
+    margin: 30px 0;
+  }
+
+  /* Credentials panel */
+  .creds-panel {
+    background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(0,255,159,0.03));
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .creds-panel::before {
+    content: 'CREDENTIALS';
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    opacity: 0.4;
+    letter-spacing: 3px;
+  }
+
+  .creds-panel h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+
+  .creds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .cred-item {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,212,255,0.1);
+    border-radius: 5px;
+    padding: 8px 12px;
+  }
+
+  .cred-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .cred-value {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+  }
+
+  /* Task cards */
+  .task {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .task:hover {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+  }
+
+  .task-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .task-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 4px;
+    padding: 3px 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .task-title {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .task-status {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--success);
+    background: rgba(0,255,159,0.1);
+    border: 1px solid rgba(0,255,159,0.3);
+    border-radius: 4px;
+    padding: 3px 8px;
+    letter-spacing: 1px;
+  }
+
+  .task-body {
+    padding: 20px 24px;
+  }
+
+  .task-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  /* Command blocks */
+  .cmd-block {
+    background: var(--code-bg);
+    border: 1px solid rgba(0,212,255,0.12);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    position: relative;
+    overflow-x: auto;
+  }
+
+  .cmd-block .prompt {
+    color: var(--accent2);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    user-select: none;
+  }
+
+  .cmd-block code {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    display: block;
+    white-space: pre;
+  }
+
+  .cmd-block .comment {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Solution reveal */
+  .solution {
+    background: linear-gradient(135deg, rgba(0,255,159,0.05), rgba(0,0,0,0.2));
+    border: 1px solid rgba(0,255,159,0.2);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+
+  .solution-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--accent2);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    opacity: 0.7;
+  }
+
+  .solution-value {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    color: var(--accent2);
+    font-weight: bold;
+  }
+
+  /* Multi-line nginx config */
+  .config-block {
+    background: var(--code-bg);
+    border: 1px solid rgba(0,212,255,0.12);
+    border-left: 3px solid var(--accent3);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 10px 0;
+  }
+
+  .config-block code {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: #e0e0e0;
+    display: block;
+    white-space: pre;
+    line-height: 1.8;
+  }
+
+  .config-block .hl { color: var(--accent2); }
+  .config-block .key { color: var(--accent); }
+  .config-block .val { color: var(--accent3); }
+
+  /* Final reward */
+  .reward {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,212,255,0.07), rgba(0,255,159,0.05));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px 32px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reward::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .reward-icon { font-size: 48px; margin-bottom: 16px; }
+
+  .reward h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    color: var(--accent2);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .reward-url {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    color: var(--accent);
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    padding: 10px 20px;
+    display: inline-block;
+    margin: 12px 0;
+    text-decoration: none;
+  }
+
+  .chuck {
+    font-family: 'Exo 2', sans-serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--text);
+    margin-top: 20px;
+    padding: 16px 24px;
+    border-left: 3px solid var(--accent3);
+    text-align: left;
+    background: rgba(0,0,0,0.2);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Summary table */
+  .summary {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+  }
+
+  .summary th {
+    text-align: left;
+    padding: 8px 12px;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .summary td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(30,58,95,0.4);
+    vertical-align: top;
+  }
+
+  .summary tr:last-child td { border-bottom: none; }
+  .summary .td-key { color: var(--muted); }
+  .summary .td-val { color: var(--accent2); }
+  .summary .td-check { color: var(--success); text-align: center; }
+
+  /* Scanline effect on hover */
+  @keyframes scanline {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 40px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-tag">// linux quest — complete walkthrough</div>
+    <h1>LINUX QUEST</h1>
+    <div class="subtitle">$ cat complete_guide.md | grep -A999 "solution"</div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- Credentials -->
+  <div class="creds-panel">
+    <h3>// Server Credentials</h3>
+    <div class="creds-grid">
+      <div class="cred-item"><div class="cred-label">Server 1 IP</div><div class="cred-value">35.175.38.87</div></div>
+      <div class="cred-item"><div class="cred-label">Username</div><div class="cred-value">rfpg</div></div>
+      <div class="cred-item"><div class="cred-label">Password</div><div class="cred-value">mJblAT1c</div></div>
+      <div class="cred-item"><div class="cred-label">Port (S1)</div><div class="cred-value">22</div></div>
+      <div class="cred-item"><div class="cred-label">Port (S2)</div><div class="cred-value">3259</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Tasks & Solutions</div>
+
+  <!-- Task 0 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 0</span>
+      <span class="task-title">Connect to the First Server</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">Use SSH to connect to the first server with the credentials from the email.</div>
+      <div class="cmd-block">
+        <span class="prompt">local $ </span>
+        <code>ssh rfpg@35.175.38.87 -p 22</code>
+        <div class="comment"># Password: mJblAT1c</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 1 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 1</span>
+      <span class="task-title">Fix Directory Permissions</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">The ~/LQ/chest directory has restricted permissions. Grant access without sudo (you own it).</div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>chmod 755 ~/LQ/chest</code>
+      </div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>ls -l ~/LQ/chest/</code>
+        <div class="comment"># Verify contents are now visible</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 2 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 2</span>
+      <span class="task-title">Find the Hidden Subdomain</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">A hidden file named <code style="color:var(--accent);font-family:monospace">secret</code> is in ~/LQ/chest. Use <code style="color:var(--accent);font-family:monospace">ls -la</code> to reveal it (the <code style="color:var(--accent);font-family:monospace">-a</code> flag shows hidden files).</div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>ls -la ~/LQ/chest/
+cat ~/LQ/chest/.secret</code>
+      </div>
+      <div class="solution">
+        <div class="solution-label">// ANSWER</div>
+        <div class="solution-value">SUBDOMAIN = vulj</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 3 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 3</span>
+      <span class="task-title">Read Line 16 of the Log</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">Line 16 of /var/log/quest.log contains the domain name needed to connect to the second server.</div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>sed -n '16p' /var/log/quest.log</code>
+      </div>
+      <div class="solution">
+        <div class="solution-label">// ANSWER</div>
+        <div class="solution-value">DOMAIN = lq.nixs.com</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 4 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 4</span>
+      <span class="task-title">Find the Apache Process Username</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">One of the apache2 processes runs under a non-root user. That username is the SSH login for server 2.</div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>ps aux | grep apache | grep -v grep</code>
+        <div class="comment"># Look at column 1 (USER) for the non-root entry</div>
+      </div>
+      <div class="solution">
+        <div class="solution-label">// ANSWER</div>
+        <div class="solution-value">USERNAME = sherlock</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 5 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 5</span>
+      <span class="task-title">Extract Password from ZIP Archive</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">Unzip the archive at ~/LQ/chest/password.zip and read the password file inside.</div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>cd ~/LQ/chest
+unzip password.zip
+cat password</code>
+      </div>
+      <div class="solution">
+        <div class="solution-label">// ANSWER</div>
+        <div class="solution-value">PASSWORD = fregE7yh</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 6 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 6</span>
+      <span class="task-title">SSH into the Second Server</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">Combine the results of Tasks 3, 4, and 5 to jump to the second server container.</div>
+      <div class="cmd-block">
+        <span class="prompt">rfpg@server $ </span>
+        <code>ssh sherlock@lq.nixs.com -p 3259</code>
+        <div class="comment"># Password: fregE7yh</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 7 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 7</span>
+      <span class="task-title">Configure Nginx & Start the Web Server</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">Edit the Nginx config to set <code style="color:var(--accent);font-family:monospace">server_name</code> and <code style="color:var(--accent);font-family:monospace">root</code>, then start the server.</div>
+      <div class="cmd-block">
+        <span class="prompt">sherlock@container $ </span>
+        <code>sudo nano /etc/nginx/conf.d/web_page.conf</code>
+      </div>
+      <div class="config-block">
+        <code><span class="key">server</span> {
+    <span class="key">listen</span>       <span class="val">80</span>;
+    <span class="key">server_name</span>  <span class="hl">vulj.lq.nixs.com</span>;
+    <span class="key">root</span>         <span class="hl">/var/www/web_page</span>;
+    <span class="key">index</span>        <span class="val">index.html</span>;
+    <span class="key">access_log</span>   <span class="val">/var/log/nginx/lq.nixs.com-access.log</span>;
+    <span class="key">error_log</span>    <span class="val">/var/log/nginx/lq.nixs.com-error.log</span>;
+}</code>
+      </div>
+      <div class="cmd-block">
+        <span class="prompt">sherlock@container $ </span>
+        <code>sudo nginx -t
+sudo systemctl start nginx</code>
+        <div class="comment"># nginx -t checks syntax before starting</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 8 -->
+  <div class="task">
+    <div class="task-header">
+      <span class="task-number">TASK 8</span>
+      <span class="task-title">Open the Page & Claim Your Reward</span>
+      <span class="task-status">✓ DONE</span>
+    </div>
+    <div class="task-body">
+      <div class="task-desc">Compose the final URL from the subdomain (Task 2) and domain (Task 3) and open it in your browser.</div>
+      <div class="cmd-block">
+        <span class="prompt">browser → </span>
+        <code>http://vulj.lq.nixs.com</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reward -->
+  <div class="reward">
+    <div class="reward-icon">🥋</div>
+    <h2>QUEST COMPLETE</h2>
+    <a class="reward-url" href="http://vulj.lq.nixs.com" target="_blank">http://vulj.lq.nixs.com</a>
+    <div class="chuck">"Chuck Norris abducts aliens"</div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="section-title">Quick Reference</div>
+  <table class="summary">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>TASK</th>
+        <th>COMMAND / KEY INFO</th>
+        <th>ANSWER</th>
+        <th>✓</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-key">0</td>
+        <td class="td-key">Connect S1</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">ssh rfpg@35.175.38.87 -p 22</code></td>
+        <td class="td-val">—</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">1</td>
+        <td class="td-key">Permissions</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">chmod 755 ~/LQ/chest</code></td>
+        <td class="td-val">—</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">2</td>
+        <td class="td-key">Hidden file</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">ls -la ~/LQ/chest/</code></td>
+        <td class="td-val">vulj</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">3</td>
+        <td class="td-key">Log line 16</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">sed -n '16p' /var/log/quest.log</code></td>
+        <td class="td-val">lq.nixs.com</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">4</td>
+        <td class="td-key">Apache user</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">ps aux | grep apache</code></td>
+        <td class="td-val">sherlock</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">5</td>
+        <td class="td-key">Unzip archive</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">unzip password.zip && cat password</code></td>
+        <td class="td-val">fregE7yh</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">6</td>
+        <td class="td-key">Connect S2</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">ssh sherlock@lq.nixs.com -p 3259</code></td>
+        <td class="td-val">—</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">7</td>
+        <td class="td-key">Configure Nginx</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">sudo nano web_page.conf → systemctl start nginx</code></td>
+        <td class="td-val">—</td>
+        <td class="td-check">✓</td>
+      </tr>
+      <tr>
+        <td class="td-key">8</td>
+        <td class="td-key">Open page</td>
+        <td><code style="font-family:monospace;font-size:11px;color:var(--accent)">http://vulj.lq.nixs.com</code></td>
+        <td class="td-val">Chuck Norris abducts aliens 🥋</td>
+        <td class="td-check">✓</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>
