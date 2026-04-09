@@ -10,6 +10,8 @@ import {
   useGuestReservations, useGuestReviews, useGuestActivity,
 } from '@/hooks/useGuests.ts'
 
+import { Modal } from '@/components/ui/Modal.tsx'
+import { PhoneInput } from '@/components/ui/PhoneInput.tsx'
 import maleAvatar from '@/assets/avatars/male.svg'
 import femaleAvatar from '@/assets/avatars/female.svg'
 import unspecifiedAvatar from '@/assets/avatars/unspecified.svg'
@@ -56,7 +58,7 @@ export function CustomerDetailPage() {
   const deleteGuest = useDeleteGuest()
   
   const [tab, setTab] = useState<Tab>(['overview', 'reservations', 'activity', 'reviews'].includes(tabParam as Tab) ? tabParam as Tab : 'overview')
-  const [showManageTags, setShowManageTags] = useState(false)
+  const [_showManageTags, setShowManageTags] = useState(false)
   const [showEditProfile, setShowEditProfile] = useState(searchParams.get('tab') === 'edit')
 
   if (isLoading || !guest) {
